@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Frontend build
+frontend/dist/
+
+# Logs
+*.log
+
+# System files
+.DS_Store
