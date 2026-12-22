@@ -2,10 +2,17 @@ const express = require("express");
 const router = express.Router();
 
 const Task = require("../models/Task.model");
+const validateTask = require("../utils/taskValidation");
 
 // create task
 router.post("/create", async(req, res)=>{
     try {
+        if(!validateTask(req.body.title)) {
+            return res.status(400).json({
+                message: "Task title is required"
+            });
+        }
+        
         const task = await Task.create(req.body);
         return res.status(201).json({ message: "Task create successfully", task });
     } catch (error) {
